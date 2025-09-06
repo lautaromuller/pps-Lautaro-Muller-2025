@@ -1,0 +1,24 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Main</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Bienvenido a la página principal</h2>
+
+  <!-- CON SESION -->
+  <div *ngIf="sb?.user == null">
+    <p>Inicie sesión para continuar</p>
+    <ion-button (click)="logIn()">Iniciar Sesión</ion-button>
+  </div>
+
+  <!-- SIN SESION -->
+  <div *ngIf="sb?.user != null">
+    <p>Has iniciado sesión correctamente.</p>
+    <ion-button (click)="logOut()">Cerrar Sesión</ion-button>
+  </div>
+</ion-content>
